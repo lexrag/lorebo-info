@@ -8,11 +8,11 @@
     "url": "https://github.com/lexrag/lorebo-info",
     "source": "github"
   },
-  "version": "0.4.15-registry.1",
+  "version": "0.4.15-registry.2",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/lexrag/lorebo-headless:0.4.14@sha256:f1a1f1d27c6338b6b5904cd8c8c9e0fbd6f22f00f4db91e01e52e57dfa922dea",
+      "identifier": "ghcr.io/lexrag/lorebo-headless:stable",
       "runtimeHint": "docker",
       "transport": {
         "type": "streamable-http",
