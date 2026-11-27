@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.lorebo/headless",
+  "title": "Lorebo",
+  "description": "Project knowledge for people and AI agents, with a self-hosted MCP and HTTP interface.",
+  "websiteUrl": "https://lorebo.com",
+  "repository": {
+    "url": "https://github.com/lexrag/lorebo-info",
+    "source": "github"
+  },
+  "version": "0.4.15-registry.1",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/lexrag/lorebo-headless:0.4.14@sha256:f1a1f1d27c6338b6b5904cd8c8c9e0fbd6f22f00f4db91e01e52e57dfa922dea",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:8758/mcp"
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--publish",
+          "value": "127.0.0.1:8758:8758"
+        },
+        {
+          "type": "named",
+          "name": "--volume",
+          "value": "lorebo-headless-mcp-data:/data"
+        }
+      ]
+    }
+  ]
+}
