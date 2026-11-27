@@ -1,4 +1,27 @@
-# Lorebo Info
+<p align="center">
+  <a href="https://lorebo.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lexrag/lorebo-sdk/main/assets/lorebo-logo-on-dark.svg">
+      <img src="https://raw.githubusercontent.com/lexrag/lorebo-sdk/main/assets/lorebo-logo-primary.svg" width="264" alt="Lorebo">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Lorebo Info</h1>
+
+<p align="center"><strong>Knowledge System for People and AI</strong></p>
+
+<p align="center">Local-first | Native MCP | Graph Governance</p>
+
+<p align="center">
+  <a href="#choose-how-to-run-lorebo">Choose your setup</a> ·
+  <a href="#native-headless-on-macos-or-linux">macOS and Linux</a> ·
+  <a href="#native-headless-on-windows">Windows</a> ·
+  <a href="#docker-headless">Docker</a> ·
+  <a href="#connect-an-mcp-client">Connect MCP</a> ·
+  <a href="#connect-an-application-with-the-sdk">SDK</a> ·
+  <a href="#registry-metadata">Registry</a>
+</p>
 
 Public setup documentation and MCP Registry metadata for **Lorebo** — a local-first knowledge system backed by a graph database.
 
@@ -60,18 +83,18 @@ The default local MCP URL is again `http://127.0.0.1:8758/mcp`. Follow the nativ
 
 The official container is Linux amd64. ARM hosts require amd64 emulation. Docker must be installed and running.
 
-Run the exact runtime version referenced by this repository's Registry metadata:
+Run the published stable Headless image:
 
 ```bash
 docker run --detach --name lorebo-mcp \
   --publish 127.0.0.1:8758:8758 \
   --volume lorebo-headless-mcp-data:/data \
-  ghcr.io/lexrag/lorebo-headless:0.4.14
+  ghcr.io/lexrag/lorebo-headless:stable
 ```
 
 The named volume preserves your profile, knowledge bases and attachments across container replacement. The example binds the port only to localhost.
 
-The website's Quick Start also uses `ghcr.io/lexrag/lorebo-headless:stable` to follow the stable image. Use a fixed version or the immutable digest in [`server.json`](server.json) when you need repeatable deployment.
+The `stable` tag selects the Headless release promoted to that channel. Moving this tag does not replace a running container: to upgrade, pull the image and recreate the container while preserving its data volume. Use a fixed version tag or image digest when you need repeatable deployment.
 
 ## Check and manage the service
 
@@ -129,7 +152,9 @@ Your application chooses its model and workflow. An external model provider rece
 
 [`server.json`](server.json) describes the installable `com.lorebo/headless` MCP package and links to this public documentation repository.
 
-The metadata revision `0.4.15-registry.1` references the unchanged **runtime 0.4.14** container at its immutable digest. It is a metadata revision, not a new Desktop, runtime or SDK release. Native installer commands above follow the current native release independently.
+The Registry descriptor has its own required, immutable publication version, independent of Desktop, Headless and SDK release numbers. The OCI package follows the `stable` Headless channel, so promoting a compatible image to that tag does not require editing this repository or republishing the descriptor.
+
+Publish a new metadata revision when installation or connection details change, such as the repository URL, transport, runtime arguments or compatibility requirements. Publishing Registry metadata does not rebuild the runtime or move container tags. Native installer commands above follow the current native release independently.
 
 [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.lorebo%2Fheadless/versions/latest) · [Public container](https://github.com/orgs/lexrag/packages/container/package/lorebo-headless)
 
